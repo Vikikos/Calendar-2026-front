@@ -1,1 +1,26 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+:root {
+    --dark-red: #811E21;
+    --red: #BE3136;
+    --dark-green: #233925;
+    --green: #3C7B41;
+    --yellow: #EAB46E;
+    --cream: #EDEDCB;
+}
+body{
+    background-color: var(--dark-green);
+    color: var(--cream);
+}
+
+mat-form-field {
+  --mdc-filled-text-field-container-color: #1c943a;
+  
+  --mdc-filled-text-field-hover-state-layer-color: rgba(0, 0, 0, 0.04);
+}
+
+.mat-mdc-unelevated-button:not(:disabled) {
+    background-color: var(--yellow) !important;
+    border-radius: 5px;
+    width: 100%;
+}
