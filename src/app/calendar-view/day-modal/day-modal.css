@@ -1,0 +1,370 @@
+/* .card-container {
+    background-color: var(--dark-red);
+    border-radius: 0;
+} */
+
+/* Contenedor principal con perspectiva 3D */
+
+:host {
+  display: inline-block;
+}
+
+.card-container {
+  width: 650px;
+  height: auto;
+  perspective: 1000px;
+  cursor: pointer;
+  aspect-ratio: 3 / 2;
+}
+
+/* El elemento que rota con la transición */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Clase que aplica la rotación de 180 grados */
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+/* Reglas comunes para ambas caras */
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  /* Soporte para Safari */
+  backface-visibility: hidden;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Cara Frontal */
+.card-front {
+  background-color: var(--red);
+}
+
+.card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-front .badge {
+  position: absolute;
+  bottom: 15px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  backdrop-filter: blur(4px);
+}
+
+/* Cara Trasera */
+.card-back {
+  background-color: var(--cream);
+  border: 10px solid var(--dark-red);
+  padding: 14px;
+  color: var(--dark-green);
+  box-sizing: border-box;
+  transform: rotateY(180deg);
+
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1em;
+  align-items: start;
+}
+
+.card-stamp-container {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+
+  h4 {
+    font-size: 2em;
+    padding: 0.5em 0;
+  }
+
+}
+
+.card-stamp-shadow {
+filter: drop-shadow(2px 2px 3px var(--dark-green));
+width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.card-back-stamp {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+  --r: 15px;
+    padding: var(--r);
+  background: #ffffff;
+  mask: 
+    radial-gradient(50% 50%,#0000 66%,#000 67%) round 
+     var(--r) var(--r)/calc(2*var(--r)) calc(2*var(--r)), 
+    conic-gradient(#000 0 0) content-box;
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  /* box-shadow: 2px 2px 2px var(--dark-red); */
+}
+
+.card-back-buttons {
+  min-height: 0;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.card-back-buttons button,
+  .card-back-buttons .platform-btn {
+    display: block;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    margin: 0.5em 0;
+    border-radius: 8px;
+    background-color: #eab676; /* o var(--yellow) si ya lo tienes definido */
+    color: var(--dark-green);
+    text-decoration: none;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 500;
+    box-sizing: border-box;
+  }
+
+.card-back-col2 {
+  padding-left: 2em;
+
+  .card-back-title {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    h2 {
+      width: 80%;
+      font-size: 4.5em;
+      line-height: 1;
+      text-align: start;
+      padding: 0;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .card-back-day-stamp {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      border: 6px double var(--dark-red);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--dark-red);
+      font-size: 2em;
+    }
+  }
+}
+
+.synopsis-container {
+  text-align: justify;
+  text-indent: 2em;
+  padding-right: 0.5em;
+}
+
+.action-btn {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #2b5876;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.action-btn:hover {
+  background-color: #f0f0f0;
+}
+
+.close-button-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0.5em 0;
+  position: absolute;
+  .close-button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--cream);
+    border: 1px solid var(--dark-red);
+    color: var(--dark-red);
+    align-items: center;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+
+/* Estilos solo para móviles y pantallas pequeñas */
+@media (max-width: 768px) {
+  :host {
+    display: block;
+    width: 100%;
+  }
+
+  .card-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 2 / 3;
+  }
+
+  /* Ocupan exactamente el espacio que les da .card-container */
+  .card-inner,
+  .card-face {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  /* .card-back se ajusta al alto disponible de .card-container */
+  .card-back {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    border-width: 14px;
+    padding: 18px 16px 20px;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "header"
+      "synopsis"
+      "where-title"
+      "buttons";
+    gap: 0.9rem;
+    align-items: stretch;
+  }
+
+  /* Cabecera: Título a la izquierda + Sello con número encima a la derecha */
+  .card-back-col2 {
+    grid-area: header;
+    padding-left: 0;
+    min-width: 0;
+  }
+
+  .card-back-title {
+    align-items: center;
+    gap: 12px;
+  }
+
+  .card-back-title h2 {
+    font-size: 2.3rem !important;
+    line-height: 1.05 !important;
+    width: calc(100% - 145px) !important;
+  }
+
+  /* Contenedor del sello y título "Donde Ver" */
+  .card-stamp-container,
+  .card-stamp-shadow {
+    display: contents;
+  }
+
+  .card-back-stamp {
+    grid-area: header;
+    justify-self: end;
+    align-self: center;
+    width: 135px;
+    aspect-ratio: 4 / 3;
+    --r: 8px;
+    padding: var(--r);
+    margin-right: 14px;
+    margin-top: 12px;
+    z-index: 1;
+  }
+
+  /* Círculo superpuesto en la esquina superior derecha del sello */
+  .card-back-day-stamp {
+    position: relative;
+    z-index: 2;
+    width: 56px;
+    height: 56px;
+    font-size: 1.8rem;
+    background-color: var(--cream);
+    border: 5px solid var(--dark-red);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    align-self: flex-start;
+    margin-top: -8px;
+    margin-left: -34px;
+  }
+
+  /* Sinopsis ocupa el espacio restante y hace scroll si no cabe */
+  .synopsis-container {
+    grid-area: synopsis;
+    min-height: 0;
+    overflow-y: auto;
+    text-align: left;
+    text-indent: 0;
+    padding: 0.25em 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  /* Título "Donde Ver" */
+  .card-stamp-container h4 {
+    grid-area: where-title;
+    font-size: 1.55rem;
+    font-weight: 500;
+    padding: 0;
+    text-align: left;
+  }
+
+  /* Botones apilados al 100% del ancho */
+  .card-back-buttons {
+    grid-area: buttons;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .card-back-buttons button,
+  .card-back-buttons .platform-btn {
+    display: block;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    background-color: #eab676;
+    color: var(--dark-green);
+    text-decoration: none;
+    text-align: center;
+    font-size: 0.98rem;
+    font-weight: 500;
+    box-sizing: border-box;
+  }
+
+  .card-back-buttons button a {
+    display: block;
+    width: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+}

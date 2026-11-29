@@ -1,24 +1,40 @@
-<div class="w-3/5 py-5 px-9 flex flex-col justify-center items-center">
+<div class="max-md:w-5/5 max-md:py-7 w-3/5 py-5 px-9 flex flex-col justify-center items-center ">
 
-    <h2 class="text-3xl">Iniciar Sesion</h2>
+    <h2 class="text-3xl py-3">Iniciar Sesion</h2>
 
-    <form class="flex flex-col">
+    <form 
+        class="flex flex-col"
+        [formGroup]="formLogin"
+        (ngSubmit)="onSubmit()"
+    >
 
         <mat-form-field appearance="outline">
 
             <mat-label>Email</mat-label>
-
-            <input type="email" matInput>
+            <input
+                matInput
+                type="email" 
+                formControlName="email"
+            >
 
         </mat-form-field>
 
         <mat-form-field appearance="outline">
 
             <mat-label>Contraseña</mat-label>
-
-            <input matInput type="password">
+            <input 
+                matInput 
+                type="password"
+                formControlName="password"
+            >
 
         </mat-form-field>
+
+        <div>
+            @if (formLogin.invalid && formLogin.get('email')?.touched && formLogin.get('password')?.touched) {
+                <mat-error>No se ha podido Iniciar sesion </mat-error>
+            }
+        </div>
 
         <button class="" matButton="filled" type="submit">
             Iniciar Sesion
@@ -26,13 +42,17 @@
     </form>  
 </div>
 
-<div class="dotted-line"></div>
+<div class="dotted-line max-md:dotted-line-small"></div>
 
-<div class="w-2/5 p-5 flex flex-col justify-center items-center">
+<div class="max-md:w-5/5 max-md:py-6 w-2/5 p-5 flex flex-col justify-center items-center">
     <h2 class="text-3xl">Registrarse</h2>
     <p class="text-justify py-3">
         Registrate de manera completamente gratuita y personaliza tu experiencia
     </p>
-    <button matButton="filled">Registrarse</button>
+        <a routerLink="/auth/signup">
+            <button matButton="filled">
+                Registrarse
+            </button>
+        </a>
 </div> 
 

@@ -1,27 +1,89 @@
-<div>
-    <h2 class="text-2xl font-serif py-3">Registrarse</h2>
-    <form action="">
-        <mat-form-field appearance="outline">
+<div class="max-md:w-5/5 max-md:py-4 w-3/5 py-5 px-9 flex flex-col justify-center items-center">
+    <h2 class="text-3xl py-3">Registrarse</h2>
+    <form 
+        [formGroup]="formSignup" 
+        (ngSubmit)="onSubmit()" 
+        class="flex flex-col"
+    >
+        <mat-form-field appearance="outline" class="py-2 md:py-0 input-signup">
             <mat-label>Nombre de Usuario</mat-label>
-            <input type="text" matInput>
+            <input 
+                matInput 
+                type="text"
+                formControlName="username"
+            >
+            @if(isValidFormControl('username')) {
+                <mat-error>El nombre es obligatorio y solo puede tener 50 caracteres.</mat-error>
+            }
         </mat-form-field>
 
-        <mat-form-field appearance="outline">
+        <mat-form-field appearance="outline" class="py-2 md:py-0 input-signup">
             <mat-label>Email</mat-label>
-            <input matInput type="email">
+            <input 
+                matInput 
+                type="email"
+                formControlName="email"
+            >
+            @if(isValidFormControl('email')) {
+                <mat-error>El email es obligatorio y solo puede tener 50 caracteres.</mat-error>
+            }
         </mat-form-field>
 
-        <mat-form-field appearance="outline">
+        <mat-form-field appearance="outline" class="py-2 md:py-0 input-signup">
             <mat-label>Contraseña</mat-label>
-            <input matInput type="password">
+            <input 
+                matInput 
+                type="password"
+                formControlName="password"
+            >
+            @if(isValidFormControl('password')) {
+                <mat-error>La contraseña es obligatoria y debe tener 8 caracteres</mat-error>
+            }
         </mat-form-field>
         
-        <mat-form-field appearance="outline">
+        <mat-form-field appearance="outline" class="py-2 md:py-0 input-signup">
             <mat-label>Confirmacion de contraseña</mat-label>
-            <input matInput type="password">
+            <input 
+                matInput 
+                type="password"
+                formControlName="password_confirmation"
+            >
+            @if(formSignup.get('password_confirmation')?.hasError('required') && formSignup.get('password_confirmation')?.touched) {
+                <mat-error>La confirmacion es obligatoria</mat-error>
+            }
+            @if(formSignup.get('password_confirmation')?.hasError('passwordMismatch') && formSignup.get('password_confirmation')?.touched) {
+                <mat-error>La contraseña no coincide</mat-error>
+            }
         </mat-form-field>
-        <div>
-            <mat-checkbox class="example-margin">Acepto que se traten mis datos en funcion de la Ley Organica 0000/00</mat-checkbox>
+
+        <mat-form-field appearance="outline" class="input-signup">
+            <mat-label>
+                @if (platforms$ | async; as platforms) {
+                    Selecciona tus plataformas
+                } @else {
+                    Cargando plataformas ...
+                }
+                
+            </mat-label>
+            <mat-select 
+                formControlName="platforms" 
+                [multiple]="true"
+                panelClass="selectMenu"
+            >
+                @if (platforms$ | async; as platforms) {
+                    @for (platform of platforms; track $index) {
+                        <mat-option value="{{ platform.id }}">{{ platform.name }}</mat-option>
+                    } @empty {
+                        <mat-option value="0">No se han podido cargar las opciones</mat-option>
+                    }
+                }
+            </mat-select>
+            @if(isValidFormControl('platforms')) {
+                <mat-error>Debes seleccionar al menos una plataforma.</mat-error>
+            }
+        </mat-form-field>
+        <div class="py-3">
+            <mat-checkbox class="">Acepto que se traten mis datos en funcion de la Ley Organica 0000/00</mat-checkbox>
         </div>
         
         <button class="" matButton="filled" type="submit">
@@ -30,12 +92,16 @@
     </form>
 </div>
 
-<div class="dotted-line"></div>
+<div class="dotted-line max-md:dotted-line-small"></div>
 
-<div class="p-7 flex flex-col justify-center conten-center">
+<div class="max-md:w-5/5 max-md:py-6 w-2/5 p-5 flex flex-col justify-center items-center">
     <h2 class="text-2xl font-serif py-3">¿Ya tienes cuenta?</h2>
-    <p>
+    <p class="text-justify py-3">
         Inicia sesion y continua tu experiencia personalizada
     </p>
-    <button matButton="filled">Iniciar Sesion</button>
+    <a routerLink="/auth/login">
+        <button matButton="filled">
+            Iniciar Sesion
+        </button>
+    </a>
 </div>

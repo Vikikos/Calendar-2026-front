@@ -1,4 +1,30 @@
-<header class="shadow-md flex justify-between p-5">
-    <h1>Calendario de Adviento</h1>
-    <app-nav></app-nav>
+<header class="shadow-md flex justify-between items-center p-5 sticky top-0">
+    <h1 class="text-lg sm:text-xl md:text-3xl">Calendario de Adviento</h1>
+    <div class="hidden sm:flex">
+        <app-nav></app-nav>
+    </div>
+    <button 
+        class="block sm:hidden cursor-pointer"
+        (click)="toggleMobileMenu()"
+    >
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 20 20"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="w-8 h-8"
+        >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+    </button>
 </header>
+
+<div
+    [class]="isVisibleMenu()
+        ? 'translate-y-0 opacity-100 pointer-events-auto'
+        : '-translate-y-full opacity-0 pointer-events-none'"
+    class="text-center fixed inset-x-0 top-18 bottom-0 sm:hidden bg-(--cream) p-5 z-50 overflow-y-auto transition-all duration-300 ease-out [&_a]:block [&_a]:border-b [&_a]:border-(--red) [&_a:last-child]:border-b-0 text-(--dark-green)"
+>
+    <app-nav (click)="isVisibleMenu.set(false)"></app-nav>
+</div>

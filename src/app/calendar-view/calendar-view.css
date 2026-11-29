@@ -1,0 +1,44 @@
+.filter-container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    .filter-title {
+        background-color: var(--yellow);
+        color: var(--dark-green);
+    }
+    .filter-options{
+        border: 1px solid var(--yellow);
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        button {
+            cursor: pointer;
+        }
+        button:hover {
+            text-decoration: underline;
+        }
+    }
+    .filter-toogle{
+        background-color: var(--yellow);
+        color: var(--dark-green);
+        width: 46px;
+        text-align: center;
+    }
+}
+.calendar-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(99px, 1fr));
+    /* grid-template-columns: repeat(auto-fit, minmax(max(99px, 100% / 7), 1fr)); */
+    gap: 0.8rem;
+}
+
+.day-container {
+    background-color: var(--cream);
+    width: 100px;
+    aspect-ratio: 1 / 1;
+    color: var(--dark-red);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+}

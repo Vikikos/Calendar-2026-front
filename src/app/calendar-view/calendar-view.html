@@ -1,0 +1,43 @@
+<div class="py-6 px-10 sm:py-10 sm:px-20 lg:max-w-[70%] mx-auto">
+    <div class="filter-container py-4">
+        <div class="filter-title p-3 rounded-l-md flex items-center">
+            Filtros
+        </div>
+        @if (isFilterMenuOpen()) {
+            <div class="filter-options p-3">
+                <button>Vistas</button>
+                <button>Pendientes</button>
+                <button>Todas</button>
+            </div>
+        }
+        <button class="filter-toogle p-3 rounded-r-md cursor-pointer" (click)="toogleFilterMenu()">
+            @if (isFilterMenuOpen()) {
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+            } @else {
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                </svg>
+            }       
+            
+        </button>
+    </div>
+    <div class="calendar-container py-4">
+        @if(movies$ | async; as movies){
+                @for (movie of movies; track $index) {
+                    <button 
+                        class="day-container rounded-md cursor-pointer" 
+                        (click)="viewDay($index + 1, movie)"
+                    >
+                        <div >{{ $index + 1 }}</div>
+                    </button>
+                } @empty {
+                    <div>Sin pelis</div>
+                }
+            
+        } @else {
+            <div class="text-gray-500">Cargando películas...</div>
+        }
+    </div>
+</div>

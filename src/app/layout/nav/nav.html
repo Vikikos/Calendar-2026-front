@@ -1,7 +1,12 @@
 <nav>
-    <a href="">Calendario</a>
-    <a href="">Iniciar Sesion</a>
-    <a href="">Registrarse</a>
-    <!-- <a href="">Perfil</a>
-    <a href="">Cerrar Sesion</a> -->
+    <a 
+        class="px-3 py-6 sm:py-0 hover:underline" 
+        routerLink="/calendar"
+    >Calendario</a>
+    @if (authService.isLoggedIn()) {
+      <button class="cursor-pointer" type="button" (click)="onLogout()">Cerrar sesión</button>
+    } @else {
+        <a class="px-3 py-6 sm:py-0 hover:underline"  routerLink="/auth/login">Iniciar Sesion</a>
+        <a class="px-3 py-6 sm:py-0 hover:underline"  routerLink="/auth/signup">Registrarse</a>
+    }
 </nav>

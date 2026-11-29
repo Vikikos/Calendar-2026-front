@@ -1,0 +1,63 @@
+<div class="card-container" (click)="toggleFlip()">
+  <div class="card-inner" [class.flipped]="isFlipped()">
+
+    <!-- Cara Frontal (Imagen) -->
+    <div class="card-face card-front">
+      <img
+        alt="Imagen de la pelicula {{ movie.title }}"
+        [src]="movie.image_url"
+      />
+      <div class="badge">Toca para Ver</div>
+    </div>
+
+    <!-- Cara Trasera (Texto) -->
+    <div class="card-face card-back">
+      <div class="card-stamp-container">
+        <div class="card-stamp-shadow">
+           <div
+            class="card-back-stamp"
+            [style.backgroundImage]="movie.image_url ? 'url(' + movie.image_url + ')' : 'none'"
+          ></div>
+        </div>
+        <h4>Donde Ver</h4>
+      </div>
+
+      <div class="card-back-col2">
+        <div class="card-back-title">
+          <h2 mat-dialog-title>{{ movie.title }}</h2>
+          <div class="card-back-day-stamp">
+            {{ day }}
+          </div>
+        </div>
+      </div>
+
+      <div class="card-back-buttons">
+        @for (platform of movie.platforms; track $index) {
+          <a class="platform-btn" [href]="platform.url" target="_blank" rel="noopener">
+            {{ platform.name }}
+          </a>
+        } @empty {
+          <div>Sin plataforma disponible</div>
+        }
+      </div>
+
+      <div class="synopsis-container">
+        <p>{{ movie.synopsis }}</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="close-button-container">
+    @if(isCardBackVisible()){
+        <button 
+            class="close-button cursor-pointer"
+            (click)="onClose()"
+        >
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+        </button>
+    }
+</div>
