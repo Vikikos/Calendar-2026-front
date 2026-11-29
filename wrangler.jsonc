@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "calendar-2026",
+  "compatibility_date": "2026-11-27",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "dist/calendar-2026/browser",
+    "not_found_handling": "single-page-application"
+  }
+}
