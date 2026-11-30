@@ -1,0 +1,38 @@
+<div class="flex justify-center items-center text-(--dark-green) border-card p-4">
+    <div class="card-content-container p-5 flex flex-col sm:flex-row">
+        <div class="w-80 pb-5 sm:pb-0 sm:pr-5 sm:flex sm:items-center sm:justify-center sm:flex-col">
+            <div class="stamp-container w-full flex justify-end sm:hidden">
+                <img src="/stamp-main.png" alt="imagen decorativa de santa en un sello" class="max-w-full h-auto max-h-24 object-contain">
+            </div>
+            <div class="hidden sm:flex">
+                <img src="/main-index.png" alt="imagen decorativa">
+            </div>
+            <h2 class="text-3xl text-center">¡Bienvenido a tu Calendario de Adviento de Cine!</h2>
+        </div>
+        
+        <div class="w-80 border-left-card p-3 flex flex-col justify-between">
+            <!-- Solo visible a partir de pantallas sm (>= 640px) -->
+            <div class="stamp-container w-full hidden sm:flex justify-end">
+                <img src="/stamp-main.png" alt="imagen decorativa de santa en un sello" class="max-w-full h-auto max-h-24 object-contain">
+            </div>
+            <p class="text-justify text-main py-3 sm:py-0">
+                Vive la cuenta atrás hasta Navidad con una experiencia hecha 100% a 
+                tu medida: inicia sesión, selecciona las plataformas de streaming que tienes contratadas y descubre cada día una película recomendada especialmente 
+                para ti. 
+            </p>
+            <div>
+                <h3 class="text-xl text-center py-3 sm:py-0">
+                    Tu maratón navideño perfecto empieza aquí.
+                </h3>
+            </div>
+            <div class="flex items-center justify-center">
+               <button 
+                    routerLink="/auth/signup"
+                    class="enter-button"
+                >
+                    Entrar
+                </button> 
+            </div>
+        </div>
+    </div>
+</div>

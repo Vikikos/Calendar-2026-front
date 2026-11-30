@@ -1,0 +1,53 @@
+.border-card {
+    background-image: url("/path-to-stripe.png");
+    aspect-ratio: 3 / 2;
+}
+
+.card-content-container {
+    background-color: var(--cream);
+    aspect-ratio: 3 / 2;
+    width: 100%;
+}
+
+.border-left-card {
+    border-left: 1px solid var(--green);
+}
+
+.enter-button {
+    border: 2px dashed var(--dark-red);
+    padding: 1em 4em;
+    width: 80%;
+    border-radius: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2em;
+    font-weight: bolder;
+    text-transform: uppercase;
+    transition: all 1s;
+    color: var(--dark-red);
+}
+
+.enter-button:hover {
+    border: 2px solid var(--dark-red);
+}
+
+.text-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 800;
+    font-size: 1.2em;
+    text-indent: 2em;
+}
+
+
+@media (max-width: 639.98px) {
+    .border-card {
+        aspect-ratio: 2 / 3;
+    }
+
+    .card-content-container {
+        aspect-ratio: 2 / 3;
+    }
+    .border-left-card {
+        border-top: 1px solid var(--green);
+        border-left: none;
+    }
+}
