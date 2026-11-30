@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { computed, inject, Injectable, Service, signal } from '@angular/core';
 import { catchError, finalize, map, Observable, tap, throwError } from 'rxjs';
-import { BASE_API } from '../../environment/environment';
+import { environment } from '../../../environment/environment';
 
 @Injectable({
   providedIn: 'root' 
@@ -35,7 +35,7 @@ export class AuthService {
         password_confirmation: string;
         platforms: number[];
     }): Observable<any> {
-        return this.http.post(`${BASE_API}/signup`, user, { headers: this.headers }).pipe(
+        return this.http.post(`${environment.apiUrl}/signup`, user, { headers: this.headers }).pipe(
             tap((response: any) => {
             const token = response?.access_token ?? response?.token;
             if (token) {
@@ -47,7 +47,7 @@ export class AuthService {
     }
 
     login(credentials: { email: string; password: string }): Observable<any> {
-        return this.http.post<any>(`${BASE_API}/login`, credentials, { headers: this.headers }).pipe(
+        return this.http.post<any>(`${environment.apiUrl}/login`, credentials, { headers: this.headers }).pipe(
             tap((response: any) => {
             const token = response?.access_token ?? response?.token;
             if (token) {
@@ -65,7 +65,7 @@ export class AuthService {
             currentToken ? `Bearer ${currentToken}` : ''
         );
 
-        return this.http.post(`${BASE_API}/logout`, {}, { headers: authHeaders }).pipe(
+        return this.http.post(`${environment.apiUrl}/logout`, {}, { headers: authHeaders }).pipe(
             finalize(() => {
                 this.setToken(null);
             })
@@ -73,7 +73,7 @@ export class AuthService {
     }
 
     getPlatforms(): Observable<IPlatform[]> {
-        return this.http.get(`${BASE_API}/platforms`).pipe(
+        return this.http.get(`${environment.apiUrl}/platforms`).pipe(
             map((res: any) => res.data || res) 
         );
     }

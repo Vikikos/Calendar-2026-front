@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { map, Observable } from 'rxjs';
-import { BASE_API } from '../../environment/environment';
+import { environment } from '../../../environment/environment';
 import { AuthService } from '../../auth/auth-service/auth-service';
 
 @Service()
@@ -14,7 +14,7 @@ export class CalendarService {
     private readonly authService = inject(AuthService);
 
     getPublicMovies(): Observable<any[]> {
-        return this.http.get<any>(`${BASE_API}/movies`).pipe(
+        return this.http.get<any>(`${environment.apiUrl}/movies`).pipe(
             map((res: any) => res.data || res) 
         );
     }
@@ -27,7 +27,7 @@ export class CalendarService {
             reqHeaders = reqHeaders.set('Authorization', `Bearer ${currentToken}`);
         }
 
-        return this.http.get<any>(`${BASE_API}/calendar-movies`, { headers: reqHeaders }).pipe(
+        return this.http.get<any>(`${environment.apiUrl}/calendar-movies`, { headers: reqHeaders }).pipe(
             map((res) => Array.isArray(res) ? res : (Array.isArray(res?.data) ? res.data : []))
         );
     }
