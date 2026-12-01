@@ -1,0 +1,50 @@
+<div class="card-container" (click)="toggleFlip()">
+  <div class="card-inner" [class.flipped]="isFlipped()">
+
+    <!-- Cara Frontal (Imagen) -->
+    <div class="card-face card-front">
+      <img
+        alt="Día {{ day }} bloqueado del calendario de adviento"
+        src= '/grinch-no-movie.jfif'
+      />
+      <div class="badge">Toca para Ver</div>
+    </div>
+
+    <!-- Cara Trasera (Bloqueada) -->
+    <div class="card-face card-back">
+      <div class="card-stamp-container">
+        <div class="card-stamp-shadow">
+          <div
+            class="card-back-stamp"
+          ></div>
+        </div>
+      </div>
+
+      <div class="card-back-col2">
+        <div class="card-back-title">
+          <h2 mat-dialog-title>Día {{ day }}</h2>
+        </div>
+      </div>
+
+      <div class="locked-message-container">
+        <p class="locked-message">Todavía no puedes ver este día</p>
+        <span class="locked-subtext">Vuelve cuando llegue su fecha para descubrir la película.</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="close-button-container">
+  @if (isCardBackVisible()) {
+    <button
+      class="close-button cursor-pointer"
+      (click)="onClose(); $event.stopPropagation()"
+      aria-label="Cerrar"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+      </svg>
+    </button>
+  }
+</div>

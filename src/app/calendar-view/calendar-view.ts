@@ -6,6 +6,7 @@ import { RouterLink } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { DayModal } from './day-modal/day-modal';
 import { AuthService } from '../auth/auth-service/auth-service';
+import { NoDayModal } from '../no-day-modal/no-day-modal';
 
 @Component({
   imports: [CommonModule, RouterLink],
@@ -15,7 +16,8 @@ import { AuthService } from '../auth/auth-service/auth-service';
 })
 export class CalendarView {
   public isFilterMenuOpen = signal(false);
-  private today = 0;
+  private todayDayNumber: number = new Date().getDate();
+  private isDecember: boolean = new Date().getMonth() === 11;
   private dialog = inject(MatDialog);
 
   public days = new Array(24).fill({
@@ -24,8 +26,6 @@ export class CalendarView {
 
   private calendarService = inject(CalendarService);
   private authService = inject(AuthService);
-
-  // movies$: Observable<any[]> = this.calendarService.getPublicMovies();
 
   movies$: Observable<any[]> = defer(() =>
     this.authService.isLoggedIn()
@@ -41,8 +41,13 @@ export class CalendarView {
     this.isFilterMenuOpen.update(value => !value);
   }
 
+  isDayUnlocked(day: number): boolean {
+    return this.isDecember && day <= this.todayDayNumber;
+  }
+
   viewDay(idDay: number, movie: any) {
-    if(idDay) {
+    console.log(this.isDayUnlocked(idDay))
+    if(this.isDayUnlocked(idDay)) {
       const dialogRef = this.dialog.open(DayModal, {
         panelClass: 'transparent-dialog-panel',
         backdropClass: 'dialog-backDrop',
@@ -54,7 +59,16 @@ export class CalendarView {
         console.log('dia marcado como visto');
       });
     } else {
-      // el dia es mayor al actual
+      const dialogRef = this.dialog.open(NoDayModal, {
+        panelClass: 'transparent-dialog-panel',
+        backdropClass: 'dialog-backDrop',
+        data: { idDay },
+        width: '650px',
+        maxWidth: '650px',
+      });
+      dialogRef.afterClosed().subscribe(resultado => {
+        console.log('dia no visto');
+      });
     }
   }
 }
